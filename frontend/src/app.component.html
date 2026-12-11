@@ -3,7 +3,7 @@
 } @else if (!user()) {
   <div class="login-shell">
     <section class="login-story">
-      <a class="brand" href="/">▥ <b>CaseLane</b></a>
+      <a class="brand" href="/"><b>CaseLane</b></a>
       <div>
         <p class="eyebrow">CUSTOMER SUPPORT / WITH CONTEXT</p>
         <h1>A calmer queue.<br />A clearer next step.</h1>
@@ -68,9 +68,9 @@
     </section>
   </div>
 } @else {
-  <div class="app-shell">
+  <div class="app-shell" [class.queue-view]="view() === 'queue'">
     <aside>
-      <a class="brand" href="/">▥ <b>CaseLane</b></a>
+      <a class="brand" href="/"><b>CaseLane</b></a>
       <div class="workspace">
         <span>{{ initials(workspaceName()) }}</span>
         <div>
@@ -89,7 +89,7 @@
           [class.active]="view() === 'queue' && filter === 'all'"
           (click)="navigate('all')"
         >
-          <span>▤</span>{{ isAgent() ? "All cases" : "My requests"
+          <span></span>{{ isAgent() ? "All cases" : "My requests"
           }}<b>{{ queue()?.counts?.total ?? 0 }}</b>
         </button>
         @if (isAgent()) {
@@ -97,19 +97,19 @@
             [class.active]="view() === 'queue' && filter === 'mine'"
             (click)="navigate('mine')"
           >
-            <span>◎</span>Assigned to me
+            <span></span>Assigned to me
           </button>
         }
         <button
           [class.active]="view() === 'queue' && filter === 'overdue'"
           (click)="navigate('overdue')"
         >
-          <span>◷</span>Past first-response target</button
+          <span></span>Past first-response target</button
         ><button
           [class.active]="view() === 'about'"
           (click)="view.set('about')"
         >
-          <span>◇</span>Reference guide
+          <span></span>Reference guide
         </button>
       </nav>
       <div class="sidebar-bottom">
@@ -123,6 +123,7 @@
           rel="noreferrer"
           >Source & acceptance evidence ↗</a
         >
+        <span class="environment">SYNTHETIC / LOCAL</span>
       </div>
       <div class="identity">
         <span class="avatar">{{ initials(user()!.name) }}</span>
@@ -130,8 +131,13 @@
           <b>{{ user()!.name }}</b
           ><small>{{ user()!.role }}</small>
         </div>
-        <button aria-label="Sign out" [disabled]="busy()" (click)="logout()">
-          ↗
+        <button
+          aria-label="Sign out"
+          title="Sign out"
+          [disabled]="busy()"
+          (click)="logout()"
+        >
+          Sign out
         </button>
       </div>
     </aside>
@@ -173,11 +179,6 @@
               }}
             </p>
           </div>
-          @if (!isAgent() && view() === "queue") {
-            <button class="primary" (click)="showCreate.set(true)">
-              ＋ New request
-            </button>
-          }
         </div>
         @if (error()) {
           <div class="alert" role="alert">
@@ -207,44 +208,54 @@
               ><small>Elapsed UTC reference policy</small>
             </article>
           </div>
-          <div class="queue-toolbar">
-            <div>
-              <h2>
-                {{
-                  filter === "mine"
-                    ? "Assigned to you"
-                    : filter === "overdue"
-                      ? "Needs a first response"
-                      : isAgent()
-                        ? "Case inbox"
-                        : "Your requests"
-                }}
-              </h2>
-              <span>{{ queue()?.items?.length ?? 0 }} shown · maximum 100</span>
-            </div>
-            <div class="queue-controls">
-              <label class="search"
-                ><span>⌕</span
-                ><input
-                  aria-label="Search cases"
-                  placeholder="Search subject or reference…"
-                  [(ngModel)]="search"
-                  (ngModelChange)="searchChanged()" /></label
-              ><select
-                aria-label="Filter status"
-                [(ngModel)]="statusFilter"
-                (ngModelChange)="refreshQueue()"
-              >
-                <option value="">All statuses</option>
-                <option value="open">Open</option>
-                <option value="in_progress">In progress</option>
-                <option value="waiting_customer">Waiting for customer</option>
-                <option value="resolved">Resolved</option>
-              </select>
-            </div>
-          </div>
           <div class="desk-grid" [class.has-selection]="detail()">
             <section class="case-list" aria-label="Case inbox">
+              <div class="queue-toolbar">
+                <div>
+                  <h2>
+                    {{
+                      filter === "mine"
+                        ? "Assigned to you"
+                        : filter === "overdue"
+                          ? "Needs a first response"
+                          : isAgent()
+                            ? "Case inbox"
+                            : "Your requests"
+                    }}
+                  </h2>
+                  <span
+                    >{{ queue()?.items?.length ?? 0 }} shown · maximum 100</span
+                  >
+                </div>
+                @if (!isAgent() && view() === "queue") {
+                  <button class="primary" (click)="showCreate.set(true)">
+                    New request
+                  </button>
+                }
+                <div class="queue-controls">
+                  <label class="search"
+                    ><span></span
+                    ><input
+                      aria-label="Search cases"
+                      placeholder="Search subject or reference…"
+                      [(ngModel)]="search"
+                      (ngModelChange)="searchChanged()" /></label
+                  ><select
+                    aria-label="Filter status"
+                    [(ngModel)]="statusFilter"
+                    (ngModelChange)="refreshQueue()"
+                  >
+                    <option value="">All statuses</option>
+                    <option value="open">Open</option>
+                    <option value="in_progress">In progress</option>
+                    <option value="waiting_customer">
+                      Waiting for customer
+                    </option>
+                    <option value="resolved">Resolved</option>
+                  </select>
+                </div>
+              </div>
+
               @for (t of queue()?.items ?? []; track t.id) {
                 <button
                   class="case-item"
@@ -313,16 +324,17 @@
                     >Export evidence ↗</a
                   >
                 </div>
-                @if (incoming()) {
-                  <div class="incoming" role="status">
-                    <span
-                      >New workspace activity is available. Your draft is
-                      retained.</span
-                    ><button (click)="reloadCase()">Refresh case</button>
-                  </div>
-                }
                 <div class="detail-body">
                   <div class="conversation">
+                    @if (incoming()) {
+                      <div class="incoming" role="status">
+                        <span
+                          >New workspace activity is available. Your draft is
+                          retained.</span
+                        ><button (click)="reloadCase()">Refresh case</button>
+                      </div>
+                    }
+
                     <div class="conversation-title">
                       <h3>Conversation</h3>
                       <span>{{ d.messages.length }} visible messages</span>
@@ -363,7 +375,7 @@
                             [class.active]="internalNote"
                             (click)="internalNote = true"
                           >
-                            ▧ Internal note
+                            Internal note
                           </button>
                         }
                       </div>
@@ -393,32 +405,36 @@
                           {{
                             internalNote ? "Add internal note" : "Send reply"
                           }}
-                          ↑
                         </button>
                       </div>
                     </section>
-                    <section class="timeline">
-                      <div class="conversation-title">
-                        <h3>Case history</h3>
-                        <span>{{
-                          isAgent()
-                            ? "Includes internal events"
-                            : "Public events only"
-                        }}</span>
-                      </div>
-                      @for (e of d.events; track $index) {
-                        <div class="event">
-                          <i></i>
-                          <div>
-                            <b>{{ e.detail }}</b>
-                            <p>
-                              {{ e.actorName }} · {{ date(e.createdAt)
-                              }}{{ e.internal ? " · Internal" : "" }}
-                            </p>
-                          </div>
+                    <details class="history-drawer">
+                      <summary>
+                        Case history · {{ d.events.length }} events
+                      </summary>
+                      <section class="timeline">
+                        <div class="conversation-title">
+                          <h3>Case history</h3>
+                          <span>{{
+                            isAgent()
+                              ? "Includes internal events"
+                              : "Public events only"
+                          }}</span>
                         </div>
-                      }
-                    </section>
+                        @for (e of d.events; track $index) {
+                          <div class="event">
+                            <i></i>
+                            <div>
+                              <b>{{ e.detail }}</b>
+                              <p>
+                                {{ e.actorName }} · {{ date(e.createdAt)
+                                }}{{ e.internal ? " · Internal" : "" }}
+                              </p>
+                            </div>
+                          </div>
+                        }
+                      </section>
+                    </details>
                   </div>
                   <aside class="case-properties">
                     <h3>Case details</h3>
@@ -477,7 +493,7 @@
                       </dl>
                     }
                     <div class="policy-note">
-                      <span>◷</span>
+                      <span></span>
                       <p>
                         First response uses elapsed UTC time: urgent 1h, high
                         4h, normal 24h. Internal notes do not satisfy it.
@@ -487,7 +503,7 @@
                 </div>
               } @else {
                 <div class="detail-empty">
-                  <div>▤</div>
+                  <div></div>
                   <p class="eyebrow">A LITTLE MORE CONTEXT</p>
                   <h2>Select a case to begin.</h2>
                   <p>

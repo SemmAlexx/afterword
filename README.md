@@ -1,8 +1,8 @@
 # CaseLane
 
-**Local product release 1.0** · [Watch the real product](https://semmalexx.github.io/caselane/) · [Download release](https://github.com/SemmAlexx/caselane/releases/tag/v1.0.0) · [User guide](docs/USER_GUIDE.md) · [Released scope](docs/RELEASE_SCOPE.md)
+**Local product release 1.1** · [Watch the real product](https://semmalexx.github.io/caselane/) · [Download release](https://github.com/SemmAlexx/caselane/releases/tag/v1.1.0) · [User guide](docs/USER_GUIDE.md) · [Released scope](docs/RELEASE_SCOPE.md)
 
-The public walkthrough contains actual screens and a real local recording. Install the full application on your own machine with the prerequisite check, installer and launcher in the user guide.
+The public walkthrough contains current 1.1 application captures and a separately labelled historical 1.0 recording. Install the full application on your own machine with the prerequisite check, installer and launcher in the user guide.
 
 **A calmer queue. A clearer next step.** An original C# / ASP.NET Core and Angular support workspace with actual PostgreSQL persistence and authenticated SignalR updates.
 
@@ -11,6 +11,10 @@ The public walkthrough contains actual screens and a real local recording. Insta
 [Actual walkthrough](docs/demo.webm) · [Acceptance evidence](docs/ACCEPTANCE.md) · [Architecture](docs/ARCHITECTURE.md) · [Handover](docs/HANDOVER.md) · [Security boundaries](SECURITY.md)
 
 ![Actual CaseLane agent workspace showing a synthetic conversation, a separate internal note, first-response target and ownership](docs/preview.png)
+
+## Support inbox · 1.1
+
+The application now uses a full-width case queue, conversation and ownership inspector. Customer requests, private agent context, public replies, response deadlines, status and assignment retain the original backend behavior. The customer's New request action sits in its queue header; detailed events open from Case history. [Paired design QA](design-qa.md).
 
 ## Implemented
 
