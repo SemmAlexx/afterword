@@ -33,3 +33,9 @@ Layouts were exercised at 1440, 768, 390 and 320 pixels with the actual styleshe
 ## Boundaries
 
 No scale benchmark, uptime, production security audit, external inbox, email-delivery, business-hours SLA, Azure/SQL Server integration or customer deployment is claimed. The Compose route was not executed on this Mac. GitHub Actions uses an independent actual PostgreSQL 19 service to repeat restore, builds, xUnit, browser scenarios and the npm audit; its badge links to the actual status.
+
+## Current 1.2 release
+
+**Afterword 1.2.0** uses a distinct working interface: Support inbox: case queue, role-filtered conversation and operational case details. Current captures come from the actual local application. [Paired design QA](../design-qa.md) and [implementation CI](https://github.com/SemmAlexx/afterword/actions/runs/48832361445) record the observations; the original verification below remains historical evidence. The retained 1.0 video shows the earlier name/interface.
+
+23 domain/contract checks and 21 browser scenarios passed on the implementation commit. Local synthetic workspaces with application-enforced authorization. No external inbox/email, attachments, public registration or production cloud deployment. Live hints are best effort, not a durable message stream.

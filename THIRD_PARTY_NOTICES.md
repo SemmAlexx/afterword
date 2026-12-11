@@ -27,3 +27,7 @@ PostgreSQL runs separately under the [PostgreSQL License](https://www.postgresql
 Primary upstreams: [.NET](https://github.com/dotnet/aspnetcore), [EF Core](https://github.com/dotnet/efcore), [Npgsql](https://github.com/npgsql/efcore.pg), [Angular](https://github.com/angular/angular), [SignalR](https://github.com/dotnet/aspnetcore/tree/main/src/SignalR), [xUnit](https://github.com/xunit/xunit), [Playwright](https://github.com/microsoft/playwright).
 
 System fonts, original CSS and text/geometric symbols are used. The recorded people, companies and conversations are synthetic. No customer assets, testimonials, paid fonts or stock media are included.
+
+## Current 1.2 presentation
+
+Current product screenshots are actual captures of original synthetic local workflows. Generated images under docs/design are labelled visual targets and are not product screenshots or browser evidence. System fonts are not redistributed. Locked dependency versions remain unchanged relative to the previous main release. Original dependency licenses and notices remain applicable.

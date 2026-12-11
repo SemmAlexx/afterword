@@ -1,0 +1,18 @@
+{
+  "release": "1.1.0",
+  "checked": "2026-12-11",
+  "concept": "Support Inbox",
+  "nativeProductionBuildPassed": true,
+  "nativeInAppBrowserFlowsPassed": true,
+  "designQa": "passed",
+  "implementationCommit": "77001083590d4971fbbbb71861c345b14f20ce22",
+  "implementationCiRun": "https://github.com/SemmAlexx/caselane/actions/runs/48798398147",
+  "ciConclusion": "success",
+  "backendChecksPassed": 23,
+  "browserScenariosPassed": 21,
+  "changedPackages": [],
+  "privateStateExcluded": true,
+  "publicCaptures": "Current 1.1 application",
+  "video": "Historical 1.0 explicitly labelled",
+  "previousReleaseRecord": "evidence/release-1.0-verification.json"
+}

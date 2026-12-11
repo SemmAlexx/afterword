@@ -1,5 +1,10 @@
 # Afterword
 
+**Current release: [Afterword 1.2.0](https://github.com/SemmAlexx/afterword/releases/tag/v1.2.0).** Support inbox: case queue, role-filtered conversation and operational case details. [Current product captures](https://semmalexx.github.io/afterword/) · [Design checks](design-qa.md) · [Name and compatibility](docs/NAME_CHANGE.md).
+
+The full application runs locally. Public pages contain actual captures and a clearly labelled historical 1.0 recording. Local synthetic workspaces with application-enforced authorization. No external inbox/email, attachments, public registration or production cloud deployment. Live hints are best effort, not a durable message stream.
+
+
 **Local product release 1.2** · [Watch the real product](https://semmalexx.github.io/afterword/) · [Download release](https://github.com/SemmAlexx/afterword/releases/tag/v1.2.0) · [User guide](docs/USER_GUIDE.md) · [Released scope](docs/RELEASE_SCOPE.md)
 
 The public walkthrough contains current 1.1 application captures and a separately labelled historical 1.0 recording. Install the full application on your own machine with the prerequisite check, installer and launcher in the user guide.

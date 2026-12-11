@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 — 2026-12-11
+
+- Rename CaseLane to Afterword; preserve runtime compatibility and repository history.
+- Support inbox: case queue, role-filtered conversation and operational case details.
+- Publish current real captures, paired visual checks and a distinct public presentation.
+- Record full implementation checks and retain original release evidence; label the older video.
+
 ## 1.1.0 — 2026-12-11
 
 - Introduce Support Inbox with real existing workflow behavior preserved.

@@ -30,3 +30,9 @@ Original self-initiated portfolio work developed with AI assistance. All public 
 ## Version 1.1 design verification
 
 Support Inbox preserves the documented local workflow. The native build and real browser flows passed; [clean CI](https://github.com/SemmAlexx/afterword/actions/runs/48798398147) passed 23 backend/domain checks and 21 browser/HTTP scenarios. [Paired visual QA](../design-qa.md). The earlier verification record remains available as historical 1.0 evidence.
+
+## Current 1.2 release
+
+**Afterword 1.2.0** uses a distinct working interface: Support inbox: case queue, role-filtered conversation and operational case details. Current captures come from the actual local application. [Paired design QA](../design-qa.md) and [implementation CI](https://github.com/SemmAlexx/afterword/actions/runs/48832361445) record the observations; the original verification below remains historical evidence. The retained 1.0 video shows the earlier name/interface.
+
+23 domain/contract checks and 21 browser scenarios passed on the implementation commit. Local synthetic workspaces with application-enforced authorization. No external inbox/email, attachments, public registration or production cloud deployment. Live hints are best effort, not a durable message stream.
