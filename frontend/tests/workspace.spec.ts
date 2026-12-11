@@ -89,7 +89,7 @@ test("two real browsers: customer opens, agent receives live, private note stays
     }),
   );
   await login(p);
-  await expect(p.locator(".app-shell")).toHaveCSS("display", "flex");
+  await expect(p.locator(".desk-grid")).toHaveCSS("display", "grid");
   await p.waitForTimeout(1800);
   await login(c, "avery");
   await c.getByRole("button", { name: "New request" }).click();
