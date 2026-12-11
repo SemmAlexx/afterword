@@ -1,0 +1,47 @@
+{
+  "slug": "caselane",
+  "name": "CaseLane",
+  "tagline": "A calmer queue. A clearer next step.",
+  "summary": "A local support workspace with customer and agent views, private team notes, versioned updates and authenticated live notifications.",
+  "stack": "C# \u00b7 ASP.NET Core \u00b7 Angular \u00b7 PostgreSQL \u00b7 SignalR",
+  "localUrl": "http://127.0.0.1:8821",
+  "postgres": true,
+  "pgVariable": "CASELANE_PG_BIN",
+  "python": false,
+  "pythonApp": false,
+  "start": [
+    "scripts/stack.mjs"
+  ],
+  "screens": [
+    [
+      "docs/preview.png",
+      "Agent workspace"
+    ],
+    [
+      "docs/customer-portal.png",
+      "Customer portal"
+    ],
+    [
+      "docs/conversation.png",
+      "Conversation"
+    ],
+    [
+      "docs/mobile.png",
+      "Mobile"
+    ]
+  ],
+  "video": "docs/demo.webm",
+  "guide": "docs/HANDOVER.md",
+  "verification": "docs/ACCEPTANCE.md",
+  "checks": "23 C#/PostgreSQL checks and 21 browser/HTTP scenarios",
+  "flow": [
+    "Sign in as a synthetic customer and create a request.",
+    "Open a separate browser profile as an agent. Reply, assign and update the case.",
+    "Add a private note; confirm it is absent from the customer's view.",
+    "Inspect versioned history, realtime refresh hints and role-filtered evidence."
+  ],
+  "boundary": "Local synthetic workspaces with application-enforced authorization. No external inbox/email, attachments, public registration or production cloud deployment. Live hints are best effort, not a durable message stream.",
+  "state": "Keep the private .env and the project's .artifacts directory together. Stop the app and its owned database before copying local database files. For production-style backups use PostgreSQL tooling against this dedicated database.",
+  "access": "Generated synthetic sign-in details are in .artifacts/demo-access.txt. Never publish that file or reuse these local identities for external systems.",
+  "version": "1.0.0"
+}

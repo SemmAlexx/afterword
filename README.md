@@ -1,5 +1,9 @@
 # CaseLane
 
+**Local product release 1.0** · [Watch the real product](https://semmalexx.github.io/caselane/) · [Download release](https://github.com/SemmAlexx/caselane/releases/tag/v1.0.0) · [User guide](docs/USER_GUIDE.md) · [Released scope](docs/RELEASE_SCOPE.md)
+
+The public walkthrough contains actual screens and a real local recording. Install the full application on your own machine with the prerequisite check, installer and launcher in the user guide.
+
 **A calmer queue. A clearer next step.** An original C# / ASP.NET Core and Angular support workspace with actual PostgreSQL persistence and authenticated SignalR updates.
 
 [![Verify CaseLane](https://github.com/SemmAlexx/caselane/actions/workflows/verify.yml/badge.svg)](https://github.com/SemmAlexx/caselane/actions/workflows/verify.yml)

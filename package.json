@@ -1,6 +1,6 @@
 {
   "name": "caselane",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -18,7 +18,9 @@
     "build": "ng build && node scripts/dotnet.mjs build server/CaseLane.csproj -c Release",
     "start": "node scripts/stack.mjs",
     "test": "node scripts/dotnet.mjs test tests/CaseLane.Tests.csproj -c Release --logger \"console;verbosity=normal\"",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "product": "node scripts/product.mjs",
+    "showcase": "node scripts/build-showcase.mjs"
   },
   "dependencies": {
     "@angular/common": "22.3.3",
