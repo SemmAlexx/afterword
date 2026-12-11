@@ -1,0 +1,16 @@
+.artifacts/
+node_modules/
+frontend/dist/
+frontend/.angular/
+**/bin/
+**/obj/
+TestResults/
+test-results/
+playwright-report/
+.env*
+*.key
+*.pem
+*.log
+.DS_Store
+
+.angular/

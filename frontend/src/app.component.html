@@ -1,0 +1,635 @@
+@if (!ready()) {
+  <div class="loading">Opening the local workspace…</div>
+} @else if (!user()) {
+  <div class="login-shell">
+    <section class="login-story">
+      <a class="brand" href="/">▥ <b>CaseLane</b></a>
+      <div>
+        <p class="eyebrow">CUSTOMER SUPPORT / WITH CONTEXT</p>
+        <h1>A calmer queue.<br />A clearer next step.</h1>
+        <p class="story-copy">
+          A shared workspace for the conversation, the owner and the
+          first-response deadline.
+        </p>
+        <div class="story-card">
+          <span class="mini-dot"></span>
+          <p>
+            Actual PostgreSQL. Authenticated live updates.<br />Separate
+            customer and agent views.
+          </p>
+        </div>
+      </div>
+      <footer>
+        Original portfolio reference · Synthetic identities and cases
+      </footer>
+    </section>
+    <section class="login-form-wrap">
+      <div class="login-form">
+        <span class="tag">LOCAL REFERENCE</span>
+        <h2>Welcome to the desk.</h2>
+        <p>Sign in with an installed synthetic identity.</p>
+        @if (error()) {
+          <div class="alert" role="alert">{{ error() }}</div>
+        }
+        <form (ngSubmit)="login()">
+          <label
+            >Email<input
+              aria-label="Email"
+              name="email"
+              [(ngModel)]="email"
+              type="email"
+              autocomplete="username"
+              required /></label
+          ><label
+            >Password<input
+              aria-label="Password"
+              name="password"
+              [(ngModel)]="password"
+              type="password"
+              autocomplete="current-password"
+              required /></label
+          ><button class="primary" [disabled]="busy()" type="submit">
+            Open workspace <span>→</span>
+          </button>
+        </form>
+        <div class="access-note">
+          <b>Your local access details</b>
+          <p>
+            Use the generated credentials in
+            <code>.artifacts/demo-access.txt</code> after running setup. No
+            shared public password is included.
+          </p>
+        </div>
+        <p class="login-boundary">
+          Runs on your computer. No external inbox, email delivery or production
+          hosting is connected.
+        </p>
+      </div>
+    </section>
+  </div>
+} @else {
+  <div class="app-shell">
+    <aside>
+      <a class="brand" href="/">▥ <b>CaseLane</b></a>
+      <div class="workspace">
+        <span>{{ initials(workspaceName()) }}</span>
+        <div>
+          <b>{{ workspaceName() }}</b
+          ><small>{{
+            isAgent() ? "Support workspace" : "Customer portal"
+          }}</small>
+        </div>
+        <i>⌄</i>
+      </div>
+      <p class="nav-label">
+        {{ isAgent() ? "SUPPORT DESK" : "YOUR WORKSPACE" }}
+      </p>
+      <nav aria-label="Workspace">
+        <button
+          [class.active]="view() === 'queue' && filter === 'all'"
+          (click)="navigate('all')"
+        >
+          <span>▤</span>{{ isAgent() ? "All cases" : "My requests"
+          }}<b>{{ queue()?.counts?.total ?? 0 }}</b>
+        </button>
+        @if (isAgent()) {
+          <button
+            [class.active]="view() === 'queue' && filter === 'mine'"
+            (click)="navigate('mine')"
+          >
+            <span>◎</span>Assigned to me
+          </button>
+        }
+        <button
+          [class.active]="view() === 'queue' && filter === 'overdue'"
+          (click)="navigate('overdue')"
+        >
+          <span>◷</span>Past first-response target</button
+        ><button
+          [class.active]="view() === 'about'"
+          (click)="view.set('about')"
+        >
+          <span>◇</span>Reference guide
+        </button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="live-status" [class.connected]="live() === 'Connected'">
+          <i></i>{{ live() === "Connected" ? "Live connected" : live() }}
+        </div>
+        <p>Updates use authenticated<br />ASP.NET Core SignalR.</p>
+        <a
+          href="https://github.com/SemmAlexx/caselane"
+          target="_blank"
+          rel="noreferrer"
+          >Source & acceptance evidence ↗</a
+        >
+      </div>
+      <div class="identity">
+        <span class="avatar">{{ initials(user()!.name) }}</span>
+        <div>
+          <b>{{ user()!.name }}</b
+          ><small>{{ user()!.role }}</small>
+        </div>
+        <button aria-label="Sign out" [disabled]="busy()" (click)="logout()">
+          ↗
+        </button>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <span
+          >{{ workspaceName() }} <i>/</i>
+          {{
+            view() === "about"
+              ? "Reference guide"
+              : isAgent()
+                ? "Support desk"
+                : "My requests"
+          }}</span
+        ><span class="environment">SYNTHETIC / LOCAL</span>
+      </header>
+      <div class="page-content">
+        <div class="page-title">
+          <div>
+            <p class="eyebrow">
+              {{ isAgent() ? "CUSTOMER OPERATIONS" : "CUSTOMER PORTAL" }}
+            </p>
+            <h1>
+              {{
+                view() === "about"
+                  ? "Clear boundaries. Real evidence."
+                  : isAgent()
+                    ? "Every case has a next step."
+                    : "Your requests, in one place."
+              }}
+            </h1>
+            <p>
+              {{
+                view() === "about"
+                  ? "What this reference implements and how to verify it."
+                  : isAgent()
+                    ? "Keep the conversation moving, with ownership and context."
+                    : "Follow the conversation and the response from your support team."
+              }}
+            </p>
+          </div>
+          @if (!isAgent() && view() === "queue") {
+            <button class="primary" (click)="showCreate.set(true)">
+              ＋ New request
+            </button>
+          }
+        </div>
+        @if (error()) {
+          <div class="alert" role="alert">
+            <strong>Action not completed</strong>
+            <p>{{ error() }}</p>
+            <button (click)="error.set('')">Dismiss</button>
+          </div>
+        }
+        @if (notice()) {
+          <div class="notice" role="status">{{ notice() }}</div>
+        }
+        @if (view() === "queue") {
+          <div class="metrics">
+            <article>
+              <span>Open cases</span
+              ><strong>{{ queue()?.counts?.open ?? 0 }}</strong
+              ><small>Current visible workspace</small>
+            </article>
+            <article>
+              <span>Awaiting first response</span
+              ><strong>{{ queue()?.counts?.pending ?? 0 }}</strong
+              ><small>Public agent reply required</small>
+            </article>
+            <article class="overdue-metric">
+              <span>Past response target</span
+              ><strong>{{ queue()?.counts?.overdue ?? 0 }}</strong
+              ><small>Elapsed UTC reference policy</small>
+            </article>
+          </div>
+          <div class="queue-toolbar">
+            <div>
+              <h2>
+                {{
+                  filter === "mine"
+                    ? "Assigned to you"
+                    : filter === "overdue"
+                      ? "Needs a first response"
+                      : isAgent()
+                        ? "Case inbox"
+                        : "Your requests"
+                }}
+              </h2>
+              <span>{{ queue()?.items?.length ?? 0 }} shown · maximum 100</span>
+            </div>
+            <div class="queue-controls">
+              <label class="search"
+                ><span>⌕</span
+                ><input
+                  aria-label="Search cases"
+                  placeholder="Search subject or reference…"
+                  [(ngModel)]="search"
+                  (ngModelChange)="searchChanged()" /></label
+              ><select
+                aria-label="Filter status"
+                [(ngModel)]="statusFilter"
+                (ngModelChange)="refreshQueue()"
+              >
+                <option value="">All statuses</option>
+                <option value="open">Open</option>
+                <option value="in_progress">In progress</option>
+                <option value="waiting_customer">Waiting for customer</option>
+                <option value="resolved">Resolved</option>
+              </select>
+            </div>
+          </div>
+          <div class="desk-grid" [class.has-selection]="detail()">
+            <section class="case-list" aria-label="Case inbox">
+              @for (t of queue()?.items ?? []; track t.id) {
+                <button
+                  class="case-item"
+                  [disabled]="busy()"
+                  [class.selected]="selected === t.id"
+                  (click)="select(t.id)"
+                >
+                  <div class="case-meta">
+                    <span>{{ t.reference }}</span
+                    ><span
+                      class="priority"
+                      [class]="'priority ' + t.priority"
+                      >{{ t.priority }}</span
+                    >
+                  </div>
+                  <h3>{{ t.subject }}</h3>
+                  <div class="case-person">
+                    <span class="tiny-avatar">{{
+                      initials(t.customerName)
+                    }}</span
+                    ><span>{{ t.customerName }}</span
+                    ><time>{{ date(t.updatedAt) }}</time>
+                  </div>
+                  <div class="case-tags">
+                    <span [class]="'status ' + t.status">{{
+                      label(t.status)
+                    }}</span
+                    ><span [class]="'sla ' + t.sla">{{ slaLabel(t.sla) }}</span>
+                  </div>
+                </button>
+              } @empty {
+                <div class="list-empty">
+                  <span>✓</span>
+                  <h3>No cases in this view.</h3>
+                  <p>Try another status or search term.</p>
+                </div>
+              }
+            </section>
+            <section class="case-detail" aria-label="Selected case">
+              @if (detail(); as d) {
+                <button
+                  class="back-button"
+                  (click)="detail.set(null); selected = ''"
+                >
+                  ← Back to inbox
+                </button>
+                <div class="detail-heading">
+                  <div>
+                    <div class="detail-ref">
+                      <span>{{ d.ticket.reference }}</span
+                      ><span [class]="'status ' + d.ticket.status">{{
+                        label(d.ticket.status)
+                      }}</span>
+                    </div>
+                    <h2>{{ d.ticket.subject }}</h2>
+                    <p>
+                      {{ d.ticket.customerName }} · Opened
+                      {{ date(d.ticket.createdAt) }} · Version
+                      {{ d.ticket.version }}
+                    </p>
+                  </div>
+                  <a
+                    class="text-link"
+                    [href]="'/api/cases/' + d.ticket.id + '/evidence'"
+                    download
+                    >Export evidence ↗</a
+                  >
+                </div>
+                @if (incoming()) {
+                  <div class="incoming" role="status">
+                    <span
+                      >New workspace activity is available. Your draft is
+                      retained.</span
+                    ><button (click)="reloadCase()">Refresh case</button>
+                  </div>
+                }
+                <div class="detail-body">
+                  <div class="conversation">
+                    <div class="conversation-title">
+                      <h3>Conversation</h3>
+                      <span>{{ d.messages.length }} visible messages</span>
+                    </div>
+                    @for (m of d.messages; track m.id) {
+                      <article class="message" [class.internal]="m.internal">
+                        <div class="message-header">
+                          <span
+                            class="avatar"
+                            [class.agent]="m.role === 'Agent'"
+                            >{{ initials(m.authorName) }}</span
+                          >
+                          <div>
+                            <strong>{{ m.authorName }}</strong
+                            ><small>{{
+                              m.internal
+                                ? "INTERNAL NOTE"
+                                : m.role === "Agent"
+                                  ? "SUPPORT TEAM"
+                                  : "CUSTOMER"
+                            }}</small>
+                          </div>
+                          <time>{{ date(m.createdAt) }}</time>
+                        </div>
+                        <p>{{ m.body }}</p>
+                      </article>
+                    }
+                    <section class="composer">
+                      <div class="composer-tabs">
+                        <button
+                          [class.active]="!internalNote"
+                          (click)="internalNote = false"
+                        >
+                          Public reply
+                        </button>
+                        @if (isAgent()) {
+                          <button
+                            [class.active]="internalNote"
+                            (click)="internalNote = true"
+                          >
+                            ▧ Internal note
+                          </button>
+                        }
+                      </div>
+                      <label class="sr-only" for="reply">Message</label
+                      ><textarea
+                        id="reply"
+                        aria-label="Message"
+                        [(ngModel)]="draft"
+                        maxlength="4000"
+                        [placeholder]="
+                          internalNote
+                            ? 'Private context for your support team…'
+                            : 'Write a reply to continue the conversation…'
+                        "
+                      ></textarea>
+                      <div class="composer-footer">
+                        <span>{{
+                          internalNote
+                            ? "Visible only to agents in this workspace"
+                            : "Visible to this customer and the support team"
+                        }}</span
+                        ><button
+                          class="primary"
+                          [disabled]="busy() || !draft.trim()"
+                          (click)="send()"
+                        >
+                          {{
+                            internalNote ? "Add internal note" : "Send reply"
+                          }}
+                          ↑
+                        </button>
+                      </div>
+                    </section>
+                    <section class="timeline">
+                      <div class="conversation-title">
+                        <h3>Case history</h3>
+                        <span>{{
+                          isAgent()
+                            ? "Includes internal events"
+                            : "Public events only"
+                        }}</span>
+                      </div>
+                      @for (e of d.events; track $index) {
+                        <div class="event">
+                          <i></i>
+                          <div>
+                            <b>{{ e.detail }}</b>
+                            <p>
+                              {{ e.actorName }} · {{ date(e.createdAt)
+                              }}{{ e.internal ? " · Internal" : "" }}
+                            </p>
+                          </div>
+                        </div>
+                      }
+                    </section>
+                  </div>
+                  <aside class="case-properties">
+                    <h3>Case details</h3>
+                    <dl>
+                      <dt>First-response target</dt>
+                      <dd [class]="'sla ' + d.ticket.sla">
+                        {{ slaLabel(d.ticket.sla) }}
+                      </dd>
+                      <dt>Due at (UTC)</dt>
+                      <dd>{{ utc(d.ticket.firstResponseDue) }}</dd>
+                      <dt>First public response</dt>
+                      <dd>
+                        {{
+                          d.ticket.firstResponseAt
+                            ? utc(d.ticket.firstResponseAt)
+                            : "Not sent yet"
+                        }}
+                      </dd>
+                      <dt>Priority at creation</dt>
+                      <dd class="priority-value">{{ d.ticket.priority }}</dd>
+                    </dl>
+                    @if (isAgent()) {
+                      <label
+                        >Status<select
+                          aria-label="Case status"
+                          [(ngModel)]="triageStatus"
+                        >
+                          <option value="open">Open</option>
+                          <option value="in_progress">In progress</option>
+                          <option value="waiting_customer">
+                            Waiting for customer
+                          </option>
+                          <option value="resolved">Resolved</option>
+                        </select></label
+                      ><label
+                        >Assigned agent<select
+                          aria-label="Assigned agent"
+                          [(ngModel)]="triageAgent"
+                        >
+                          <option value="">Unassigned</option>
+                          @for (a of queue()?.agents ?? []; track a.id) {
+                            <option [value]="a.id">{{ a.name }}</option>
+                          }
+                        </select></label
+                      ><button
+                        class="secondary"
+                        [disabled]="busy()"
+                        (click)="triage()"
+                      >
+                        Save case details
+                      </button>
+                    } @else {
+                      <dl>
+                        <dt>Support owner</dt>
+                        <dd>{{ d.ticket.agentName ?? "Unassigned" }}</dd>
+                      </dl>
+                    }
+                    <div class="policy-note">
+                      <span>◷</span>
+                      <p>
+                        First response uses elapsed UTC time: urgent 1h, high
+                        4h, normal 24h. Internal notes do not satisfy it.
+                      </p>
+                    </div>
+                  </aside>
+                </div>
+              } @else {
+                <div class="detail-empty">
+                  <div>▤</div>
+                  <p class="eyebrow">A LITTLE MORE CONTEXT</p>
+                  <h2>Select a case to begin.</h2>
+                  <p>
+                    Read the conversation, check the response target and choose
+                    the next step.
+                  </p>
+                  <span>Actual PostgreSQL · Role-filtered evidence</span>
+                </div>
+              }
+            </section>
+          </div>
+        } @else {
+          <section class="about">
+            <div class="about-grid">
+              <article>
+                <span>01 / ACCESS</span>
+                <h2>Two companies. Distinct views.</h2>
+                <p>
+                  Agents see their own workspace. Customers see only their own
+                  cases. Case details, messages, history and exports enforce the
+                  same policy on the server.
+                </p>
+              </article>
+              <article>
+                <span>02 / REALTIME</span>
+                <h2>A real SignalR connection.</h2>
+                <p>
+                  Changes send a refresh hint only to active, eligible sessions.
+                  Internal notes notify agents only. The browser fetches
+                  authorized snapshots; reconnecting refreshes the queue.
+                </p>
+              </article>
+              <article>
+                <span>03 / CONSISTENCY</span>
+                <h2>No silent overwrite.</h2>
+                <p>
+                  Entity Framework Core checks a PostgreSQL version token. A
+                  conflicting update is refused, the database transaction keeps
+                  messages and case state together, and your draft remains in
+                  the browser.
+                </p>
+              </article>
+              <article>
+                <span>04 / RESPONSE POLICY</span>
+                <h2>Time measured on the server.</h2>
+                <p>
+                  First-response targets use elapsed UTC hours, fixed by
+                  priority at creation. Only the first public agent reply
+                  satisfies the target. This reference has no business-hours
+                  calendar or resolution-time policy.
+                </p>
+              </article>
+            </div>
+            <div class="about-boundary">
+              <h3>What this reference does not claim</h3>
+              <p>
+                All identities, companies and cases are synthetic. Local cookie
+                sign-in, PostgreSQL persistence and SignalR are implemented. No
+                external email inbox, email sending, attachments, password
+                reset, public registration, production hosting or customer
+                deployment is included. Live hints are best effort; PostgreSQL
+                is the source of truth.
+              </p>
+              <a class="text-link" href="/api/openapi/v1.json" target="_blank"
+                >Inspect the generated OpenAPI contract ↗</a
+              >
+            </div>
+          </section>
+        }
+        <footer class="page-footer">
+          <span>CaseLane · Keep the context. Move the case.</span
+          ><span
+            >C# / ASP.NET Core / Angular / EF Core / PostgreSQL / SignalR</span
+          >
+        </footer>
+      </div>
+    </main>
+  </div>
+  @if (showCreate()) {
+    <div class="modal-overlay">
+      <section
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="create-title"
+      >
+        <div class="modal-title">
+          <div>
+            <p class="eyebrow">CUSTOMER PORTAL</p>
+            <h2 id="create-title">Open a new request</h2>
+          </div>
+          <button
+            aria-label="Close new request"
+            (click)="showCreate.set(false)"
+          >
+            ×
+          </button>
+        </div>
+        <form (ngSubmit)="create()">
+          <label
+            >Subject<input
+              aria-label="Request subject"
+              name="subject"
+              [(ngModel)]="newSubject"
+              minlength="5"
+              maxlength="120"
+              required /></label
+          ><label
+            >Priority<select
+              aria-label="Request priority"
+              name="priority"
+              [(ngModel)]="newPriority"
+            >
+              <option value="normal">Normal · 24-hour first response</option>
+              <option value="high">High · 4-hour first response</option>
+              <option value="urgent">Urgent · 1-hour first response</option>
+            </select></label
+          ><label
+            >Description<textarea
+              aria-label="Request description"
+              name="description"
+              [(ngModel)]="newBody"
+              minlength="5"
+              maxlength="4000"
+              required
+            ></textarea>
+          </label>
+          <p class="modal-note">
+            Use synthetic information in this local reference.
+          </p>
+          <button
+            class="primary"
+            [disabled]="
+              busy() ||
+              newSubject.trim().length < 5 ||
+              newBody.trim().length < 5
+            "
+          >
+            Create request →
+          </button>
+        </form>
+      </section>
+    </div>
+  }
+}

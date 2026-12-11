@@ -1,0 +1,41 @@
+{
+  "name": "caselane",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "ASP.NET Core and Angular support reference with PostgreSQL, role-filtered conversations and authenticated SignalR",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SemmAlexx/caselane.git"
+  },
+  "engines": {
+    "node": ">=26.7.0",
+    "npm": ">=11"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "build": "ng build && node scripts/dotnet.mjs build server/CaseLane.csproj -c Release",
+    "start": "node scripts/stack.mjs",
+    "test": "node scripts/dotnet.mjs test tests/CaseLane.Tests.csproj -c Release --logger \"console;verbosity=normal\"",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@angular/common": "22.3.3",
+    "@angular/compiler": "22.3.3",
+    "@angular/core": "22.3.3",
+    "@angular/forms": "22.3.3",
+    "@angular/platform-browser": "22.3.3",
+    "@microsoft/signalr": "10.0.11",
+    "rxjs": "7.8.2",
+    "tslib": "2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "22.3.1",
+    "@angular/cli": "22.3.1",
+    "@angular/compiler-cli": "22.3.3",
+    "typescript": "6.0.3",
+    "@playwright/test": "1.64.1",
+    "pg": "8.23.1"
+  }
+}

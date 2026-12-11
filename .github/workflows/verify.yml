@@ -1,0 +1,39 @@
+name: Verify CaseLane
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      database:
+        image: postgres:19
+        env:
+          POSTGRES_USER: caselane_ci
+          POSTGRES_DB: caselane_ci
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U caselane_ci -d caselane_ci"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      CASELANE_EXTERNAL_DB: "1"
+      CASELANE_DB_PORT: "5432"
+      CASELANE_DB_USER: caselane_ci
+      CASELANE_DB_NAME: caselane_ci
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26.7.0"
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "10.0.405"
+      - run: npm ci
+      - run: node scripts/dotnet.mjs restore tests/CaseLane.Tests.csproj --locked-mode -p:NuGetAudit=true -p:NuGetAuditMode=all -warnaserror
+      - run: npm run build
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: npm audit --audit-level=low

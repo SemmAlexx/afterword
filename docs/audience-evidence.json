@@ -1,0 +1,8 @@
+{
+  "scope": "Three actual authenticated browser SignalR connections plus an independent customer API client",
+  "eligibleAgentNotified": true,
+  "otherCustomerHints": 0,
+  "otherWorkspaceHints": 0,
+  "revokedSessionReceivedFurtherHints": false,
+  "revokedSessionHttpStatus": 401
+}

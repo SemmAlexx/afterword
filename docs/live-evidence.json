@@ -1,0 +1,11 @@
+{
+  "scope": "Actual local ASP.NET Core SignalR and PostgreSQL with two synthetic signed-in browser contexts",
+  "agentWebSockets": 1,
+  "agentRefreshHints": 5,
+  "customerRefreshHints": 4,
+  "customerNotNotifiedOfInternalNote": true,
+  "customerEvidenceExcludedInternalNote": true,
+  "visibleCustomerMessagesAfterAgentReply": 2,
+  "finalStatus": "resolved",
+  "pageErrors": []
+}
