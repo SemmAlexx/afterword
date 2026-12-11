@@ -1,46 +1,18 @@
 {
-  "release": "1.0.0",
+  "release": "1.1.0",
   "checked": "2026-12-11",
-  "platform": "macOS Apple Silicon",
-  "scope": "Original complete local workflow; public site is a recorded product walkthrough, not a hosted backend.",
-  "lockedInstallAndProductionBuild": true,
-  "prerequisiteCheck": true,
-  "checks": [
-    {
-      "check": "product-launch-health",
-      "httpStatus": 200,
-      "originalBackend": true
-    },
-    {
-      "check": "backend",
-      "exitCode": 0,
-      "summary": [
-        "Test Run Successful.",
-        "Total tests: 23",
-        "Passed: 23"
-      ]
-    },
-    {
-      "check": "browser",
-      "exitCode": 0,
-      "summary": [
-        "21 passed (21.9s)"
-      ]
-    },
-    {
-      "check": "npm-audit",
-      "exitCode": 0,
-      "summary": []
-    },
-    {
-      "check": "showcase-build",
-      "exitCode": 0,
-      "summary": []
-    }
-  ],
-  "thirdPartyDependencyLocksUnchanged": [
-    "package-lock.json"
-  ],
-  "originalSyntheticPublicExamples": true,
-  "modelEvaluationRetained": null
+  "concept": "Support Inbox",
+  "nativeProductionBuildPassed": true,
+  "nativeInAppBrowserFlowsPassed": true,
+  "designQa": "passed",
+  "implementationCommit": "77001083590d4971fbbbb71861c345b14f20ce22",
+  "implementationCiRun": "https://github.com/SemmAlexx/caselane/actions/runs/48798398147",
+  "ciConclusion": "success",
+  "backendChecksPassed": 23,
+  "browserScenariosPassed": 21,
+  "changedPackages": [],
+  "privateStateExcluded": true,
+  "publicCaptures": "Current 1.1 application",
+  "video": "Historical 1.0 explicitly labelled",
+  "previousReleaseRecord": "evidence/release-1.0-verification.json"
 }

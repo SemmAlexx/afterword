@@ -1,4 +1,4 @@
-# CaseLane 1.0 — user guide
+# CaseLane 1.1 — user guide
 
 A local support workspace with customer and agent views, private team notes, versioned updates and authenticated live notifications.
 
@@ -41,6 +41,10 @@ This is an original self-initiated product developed with AI assistance. Public 
 
 ## Evidence and handover
 
-[23 C#/PostgreSQL checks and 21 browser/HTTP scenarios](ACCEPTANCE.md) are described with their actual conditions and limits. The public release walkthrough presents actual captures and a real local recording. It is separate from the locally installed application.
+[23 C#/PostgreSQL checks and 21 browser/HTTP scenarios](ACCEPTANCE.md) are described with their actual conditions and limits. The public release walkthrough presents current 1.1 captures and a separately labelled historical 1.0 recording. It is separate from the locally installed application.
 
 Read [release scope](RELEASE_SCOPE.md), [architecture](ARCHITECTURE.md), the root README and SECURITY.md before adapting the product to other environments. Application code and original synthetic examples use MIT; third-party packages keep their upstream licenses and notices.
+
+## Version 1.1 design verification
+
+Support Inbox preserves the documented local workflow. The native build and real browser flows passed; [clean CI](https://github.com/SemmAlexx/caselane/actions/runs/48798398147) passed 23 backend/domain checks and 21 browser/HTTP scenarios. [Paired visual QA](../design-qa.md). The earlier verification record remains available as historical 1.0 evidence.
