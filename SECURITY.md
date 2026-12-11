@@ -1,6 +1,6 @@
 # Security and scope
 
-CaseLane is a local reference with synthetic users, cases and companies. HTTP and the supplied PostgreSQL routes bind to loopback. Do not expose this configuration to the internet or use its schema-creating database role with a production database.
+Afterword is a local reference with synthetic users, cases and companies. HTTP and the supplied PostgreSQL routes bind to loopback. Do not expose this configuration to the internet or use its schema-creating database role with a production database.
 
 ## Implemented controls
 

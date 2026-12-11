@@ -1,6 +1,6 @@
 {
   "slug": "caselane",
-  "name": "CaseLane",
+  "name": "Afterword",
   "tagline": "A calmer queue. A clearer next step.",
   "summary": "A local support workspace with customer and agent views, private team notes, versioned updates and authenticated live notifications.",
   "stack": "C# \u00b7 ASP.NET Core \u00b7 Angular \u00b7 PostgreSQL \u00b7 SignalR",
@@ -43,6 +43,8 @@
   "boundary": "Local synthetic workspaces with application-enforced authorization. No external inbox/email, attachments, public registration or production cloud deployment. Live hints are best effort, not a durable message stream.",
   "state": "Keep the private .env and the project's .artifacts directory together. Stop the app and its owned database before copying local database files. For production-style backups use PostgreSQL tooling against this dedicated database.",
   "access": "Generated synthetic sign-in details are in .artifacts/demo-access.txt. Never publish that file or reuse these local identities for external systems.",
-  "version": "1.1.0",
-  "videoHistoricalVersion": "1.0.0"
+  "version": "1.2.0",
+  "videoHistoricalVersion": "1.0.0",
+  "previousName": "CaseLane",
+  "repositorySlug": "afterword"
 }

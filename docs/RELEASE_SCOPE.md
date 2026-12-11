@@ -1,4 +1,4 @@
-# CaseLane 1.1 — released scope
+# Afterword 1.1 — released scope
 
 ## Delivered product
 
@@ -29,4 +29,4 @@ Original self-initiated portfolio work developed with AI assistance. All public 
 
 ## Version 1.1 design verification
 
-Support Inbox preserves the documented local workflow. The native build and real browser flows passed; [clean CI](https://github.com/SemmAlexx/caselane/actions/runs/48798398147) passed 23 backend/domain checks and 21 browser/HTTP scenarios. [Paired visual QA](../design-qa.md). The earlier verification record remains available as historical 1.0 evidence.
+Support Inbox preserves the documented local workflow. The native build and real browser flows passed; [clean CI](https://github.com/SemmAlexx/afterword/actions/runs/48798398147) passed 23 backend/domain checks and 21 browser/HTTP scenarios. [Paired visual QA](../design-qa.md). The earlier verification record remains available as historical 1.0 evidence.

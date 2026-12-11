@@ -1,16 +1,16 @@
-# CaseLane
+# Afterword
 
-**Local product release 1.1** · [Watch the real product](https://semmalexx.github.io/caselane/) · [Download release](https://github.com/SemmAlexx/caselane/releases/tag/v1.1.0) · [User guide](docs/USER_GUIDE.md) · [Released scope](docs/RELEASE_SCOPE.md)
+**Local product release 1.2** · [Watch the real product](https://semmalexx.github.io/afterword/) · [Download release](https://github.com/SemmAlexx/afterword/releases/tag/v1.2.0) · [User guide](docs/USER_GUIDE.md) · [Released scope](docs/RELEASE_SCOPE.md)
 
 The public walkthrough contains current 1.1 application captures and a separately labelled historical 1.0 recording. Install the full application on your own machine with the prerequisite check, installer and launcher in the user guide.
 
 **A calmer queue. A clearer next step.** An original C# / ASP.NET Core and Angular support workspace with actual PostgreSQL persistence and authenticated SignalR updates.
 
-[![Verify CaseLane](https://github.com/SemmAlexx/caselane/actions/workflows/verify.yml/badge.svg)](https://github.com/SemmAlexx/caselane/actions/workflows/verify.yml)
+[![Verify Afterword](https://github.com/SemmAlexx/afterword/actions/workflows/verify.yml/badge.svg)](https://github.com/SemmAlexx/afterword/actions/workflows/verify.yml)
 
 [Actual walkthrough](docs/demo.webm) · [Acceptance evidence](docs/ACCEPTANCE.md) · [Architecture](docs/ARCHITECTURE.md) · [Handover](docs/HANDOVER.md) · [Security boundaries](SECURITY.md)
 
-![Actual CaseLane agent workspace showing a synthetic conversation, a separate internal note, first-response target and ownership](docs/preview.png)
+![Actual Afterword agent workspace showing a synthetic conversation, a separate internal note, first-response target and ownership](docs/preview.png)
 
 ## Support inbox · 1.1
 

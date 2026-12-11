@@ -1,6 +1,6 @@
 # Version 1.1 · Support Inbox
 
-On 11 December 2026, native production build and documented in-app browser/design checks passed. [Clean implementation CI](https://github.com/SemmAlexx/caselane/actions/runs/48798398147) passed 23 backend/domain checks and 21 browser/HTTP scenarios. See [design QA](../design-qa.md) and [release verification](RELEASE_VERIFICATION.json). The original 1.0 result below is preserved as historical evidence, with its original counts and conditions.
+On 11 December 2026, native production build and documented in-app browser/design checks passed. [Clean implementation CI](https://github.com/SemmAlexx/afterword/actions/runs/48798398147) passed 23 backend/domain checks and 21 browser/HTTP scenarios. See [design QA](../design-qa.md) and [release verification](RELEASE_VERIFICATION.json). The original 1.0 result below is preserved as historical evidence, with its original counts and conditions.
 
 # Acceptance record — 11 December 2026
 

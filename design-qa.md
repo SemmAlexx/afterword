@@ -39,3 +39,9 @@ Conversation and guide views fitted 320, 390, 768 and 1440px without page overfl
 - [x] Current source screenshots distinguish concept from implementation.
 
 P3: the full history extends beyond the first viewport when expanded; this preserves actual event evidence rather than truncating it.
+
+## 1.2 name and current captures
+
+The user delegated a new product name: Afterword. The original selected reference retains its historical wordmark. Current 1.2 full and focused paired comparisons were reviewed with the real application; the working composition is retained. New screenshots were recaptured after the real build and backend restart. Canonical repository links use the new name; compatibility identifiers and private state remain stable. The current 390-pixel view passed without document overflow. No new P0/P1/P2 visual issue was introduced by the name change.
+
+Repeated native role check after restart: Morgan sees three messages, including the actual internal note; Avery sees two public messages and no private-note text. Versioned history and authenticated live connection remain available. Angular/.NET production build passed without compiler warnings or errors.
